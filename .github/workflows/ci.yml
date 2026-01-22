@@ -54,7 +54,7 @@ jobs:
           fi
 
           EXPECTED_JSON='{"datakey": "datavalue"}'
-          if [ "$(echo "${{ steps.secrets.outputs.json }}" | jq -c .)" != "$(echo "$EXPECTED_JSON" | jq -c .)" ]; then
+          if [ "$(echo '${{ steps.secrets.outputs.json }}' | jq -c .)" != "$(echo "$EXPECTED_JSON" | jq -c .)" ]; then
             echo "Unexpected value for json"
             exit 1
           fi
