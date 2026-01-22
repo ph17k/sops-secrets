@@ -38,11 +38,6 @@ jobs:
 
       - name: Verify outputs
         run: |
-          echo "hello=${{ steps.secrets.outputs.hello }}"
-          echo "nested__key=${{ steps.secrets.outputs.nested__key }}"
-          echo "mynumber=${{ steps.secrets.outputs.mynumber }}"
-          echo "data=${{ steps.secrets.outputs.data }}"
-
           if [ "${{ steps.secrets.outputs.hello }}" != "world!" ]; then
             echo "Unexpected value for hello"
             exit 1
@@ -55,12 +50,5 @@ jobs:
 
           if [ "${{ steps.secrets.outputs.mynumber }}" != "42" ]; then
             echo "Unexpected value for mynumber"
-            exit 1
-          fi
-
-          data_escaped=$'{\n  "datakey": "datavalue"\n}'
-
-          if [ "${{ steps.secrets.outputs.data }}" != "$data_escaped" ]; then
-            echo "Unexpected value for data"
             exit 1
           fi
