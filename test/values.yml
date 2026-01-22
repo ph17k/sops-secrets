@@ -2,7 +2,7 @@ hello: world!
 nested:
   key: nested-value
 mynumber: 42
-data: |
+json: |
   {
     "datakey": "datavalue"
   }
