@@ -32,7 +32,7 @@ jobs:
 
       - name: Use SOPS Secrets Action
         id: secrets
-        uses: ./.github/actions/sops-secrets
+        uses: ./
         with:
           path: test/values.enc.yml
 
