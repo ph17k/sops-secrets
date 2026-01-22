@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup SOPS
+        uses: ph17k/setup-sops@v1
+        with:
+          age-key: ${{ secrets.TEST_AGE_PRIVATE_KEY }}
+
+      - name: Create test secrets file
+        env:
+          RECIPIENTS: ${{ secrets.TEST_AGE_PUBLIC_KEY }}
+        run: |
+          sops -e --age $RECIPIENTS test/values.yml > test/values.enc.yml
+
+      - name: Use SOPS Secrets Action
+        id: secrets
+        uses: ./
+        with:
+          path: test/values.enc.yml
+
+      - name: Verify outputs
+        run: |
+          if [ "${{ steps.secrets.outputs.hello }}" != "world!" ]; then
+            echo "Unexpected value for hello"
+            exit 1
+          fi
+
+          if [ "${{ steps.secrets.outputs.nested__key }}" != "nested-value" ]; then
+            echo "Unexpected value for nested__key"
+            exit 1
+          fi
+
+          if [ "${{ steps.secrets.outputs.mynumber }}" != "42" ]; then
+            echo "Unexpected value for mynumber"
+            exit 1
+          fi
+
+          EXPECTED_JSON='{"datakey": "datavalue"}'
+          if [ "$(echo '${{ steps.secrets.outputs.json }}' | jq -c .)" != "$(echo "$EXPECTED_JSON" | jq -c .)" ]; then
+            echo "Unexpected value for json"
+            exit 1
+          fi
