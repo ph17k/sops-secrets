@@ -29,7 +29,7 @@ function setOutputs(secrets) {
   for (const [key, value] of Object.entries(secrets)) {
     core.info(`Setting output for key: ${key}`)
     const cleanValue = value.toString()
-    core.setSecret(value)
+    //core.setSecret(value)
     core.setOutput(key, cleanValue)
   }
 }
