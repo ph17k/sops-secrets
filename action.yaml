@@ -1,0 +1,11 @@
+name: SOPS Secrets
+description: Read SOPS-encrypted secrets
+
+inputs:
+  path:
+    description: The path to the SOPS-encrypted file
+    required: true
+
+runs:
+  using: node24
+  main: dist/index.js
