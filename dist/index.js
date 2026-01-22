@@ -34989,7 +34989,7 @@ function setOutputs(secrets) {
   for (const [key, value] of Object.entries(secrets)) {
     coreExports.info(`Setting output for key: ${key}`);
     const cleanValue = value.toString();
-    //core.setSecret(value)
+    coreExports.setSecret(value);
     coreExports.setOutput(key, cleanValue);
   }
 }
